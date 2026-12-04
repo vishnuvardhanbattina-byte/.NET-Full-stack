@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Course Information</title>
+  <style>
+    * {
+      font-family: Verdana, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f2f2f2;
+      padding: 20px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #333;
+    }
+
+    #course-banner {
+      background-color: #2b4c7e;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .box {
+      background-color: white;
+      border: 1px solid #ccc;
+      padding: 15px;
+      margin-top: 15px;
+    }
+
+    h1, p {
+      margin-top: 0;
+    }
+
+    div p {
+      line-height: 1.6;
+    }
+
+    .box > p {
+      color: #1a1a1a;
+    }
+
+    h2 + p {
+      font-weight: bold;
+      color: #b03a2e;
+    }
+
+    h2 ~ p {
+      background-color: #fafafa;
+      padding: 4px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0 12px 0;
+      border: 1px solid #888;
+    }
+
+    input[type="text"]:focus {
+      background-color: #ffffe0;
+      border-color: #2b4c7e;
+      outline: none;
+    }
+
+    button {
+      background-color: #2b4c7e;
+      color: white;
+      padding: 8px 16px;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #162947;
+    }
+
+    a:hover {
+      color: red;
+    }
+
+    ul li:first-child {
+      color: green;
+      font-weight: bold;
+    }
+
+    ul li:last-child {
+      color: brown;
+    }
+
+    ul li:nth-child(2) {
+      background-color: #e8f4f8;
+    }
+
+    .desc::first-letter {
+      font-size: 24px;
+      font-weight: bold;
+      color: #2b4c7e;
+    }
+
+    .desc::first-line {
+      color: #000;
+    }
+
+    h2::before {
+      content: ">> ";
+      color: #2b4c7e;
+    }
+
+    h2::after {
+      content: " (2026 Batch)";
+      font-size: 13px;
+      color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="course-banner">
+    <h1>Frontend Web Development Course</h1>
+    <p style="color: #eee;">Learn HTML5, CSS3, and Responsive Design</p>
+  </div>
+
+  <div class="box">
+    <h2>Course Description</h2>
+    <p>This short-term practical course covers webpage structure and styling from scratch.</p>
+    <p class="desc">
+      Students will build real mini-projects every week. By the end of the training, 
+      you will be comfortable designing clean layouts using CSS selectors, box model, 
+      and forms without relying on external frameworks.
+    </p>
+  </div>
+
+  <div class="box">
+    <h2>Syllabus Modules</h2>
+    <ul>
+      <li>Week 1: HTML Tags, Forms, and Tables</li>
+      <li>Week 2: CSS Colors, Fonts, and Text Styling</li>
+      <li>Week 3: CSS Selectors and Box Model</li>
+      <li>Week 4: Final Portfolio Project</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h2>Student Details &amp; Registration</h2>
+    <p>Fill in your basic details below to register for the lab batch.</p>
+    <form>
+      <label>Full Name:</label>
+      <input type="text" placeholder="Enter student name">
+
+      <label>Roll Number:</label>
+      <input type="text" placeholder="Enter roll number">
+
+      <button type="submit">Register</button>
+      <a href="#course-banner" style="margin-left: 12px;">Go to Top</a>
+    </form>
+  </div>
+
+</body>
+</html>
