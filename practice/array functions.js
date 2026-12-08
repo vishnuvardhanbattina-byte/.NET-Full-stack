@@ -6,4 +6,4 @@ const total = filtered.reduce((sum, p) => sum + p, 0);
 
 console.log("Updated:", added);       
 console.log("Filtered:", filtered);   
-console.log("Total:", total);         
+console.log("Total:", total);      

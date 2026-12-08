@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box" style="text-align: center;">
+    <h2 id="user">Welcome</h2>
+    <p class="sub" id="mail"></p>
+    <button class="black-btn" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    if (localStorage.getItem("login") != "yes") {
+      window.location.href = "login.html";
+    } else {
+      document.getElementById("user").innerHTML = "Welcome " + localStorage.getItem("name");
+      document.getElementById("mail").innerHTML = localStorage.getItem("email");
+    }
+
+    function logout() {
+      localStorage.removeItem("login");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

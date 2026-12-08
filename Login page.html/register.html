@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="box">
+    <h2>Register</h2>
+    <p class="sub">Create your account</p>
+
+    <form onsubmit="register(event)">
+      <label for="name">Name</label>
+      <input type="text" id="name" placeholder="Enter your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" placeholder="Enter your email" required>
+
+      <label for="pass">Password</label>
+      <input type="password" id="pass" placeholder="Enter password" required>
+
+      <button type="submit" class="black-btn">Sign Up</button>
+    </form>
+
+    <p class="link-text">Already registered? <a href="login.html">Sign In</a></p>
+  </div>
+
+  <script>
+    function register(e) {
+      e.preventDefault();
+      localStorage.setItem("name", document.getElementById("name").value);
+      localStorage.setItem("email", document.getElementById("email").value);
+      localStorage.setItem("pass", document.getElementById("pass").value);
+      alert("Registration Done!");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>
