@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Data using API</title>
+    <style>
+        body {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            padding: 20px;
+            font-family: sans-serif;
+        }
+        .card {
+            background-color: #e0f2fe; /* New box color */
+            width: 280px;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .card img { width: 200px; height: 200px; object-fit: contain; }
+        h1 { color: #1e3a8a; font-size: 1.2rem; margin: 0; }
+        h2 { color: #0369a1; font-size: 1rem; margin: 0; }
+        h3 { color: #0f766e; font-size: 0.9rem; margin: 0; }
+        p { margin: 0; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <script>
+        fetch("https://dummyjson.com/products")
+            .then(res => res.json())
+            .then(data => {
+                data.products.forEach(p => {
+                    document.body.innerHTML += `
+                        <div class="card">
+                            <h1>${p.title}</h1>
+                            <p>Description: ${p.description}</p>
+                            <h3>Ratings: ${p.rating}</h3>
+                            <h2>Discount: ${p.discountPercentage}%</h2>
+                            <h2>Price: $${p.price}</h2>
+                            <h3>Category: ${p.category}</h3>
+                            <h3>Brand: ${p.brand}</h3>
+                            <img src="${p.thumbnail}" alt="${p.title}">
+                        </div>`;
+                });
+            })
+            .catch(err => console.log(err));
+    </script>
+</body>
+</html>

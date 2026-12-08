@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Language Skills</title>
+  <style>
+    body { font-family: Arial, sans-serif; width: 400px; margin: 40px auto; }
+    input { width: 100%; padding: 8px; margin-bottom: 15px; box-sizing: border-box; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+    th { background: #333; color: #fff; }
+    tr:nth-child(even) { background: #f2f2f2; }
+  </style>
+</head>
+<body>
+
+  <input type="text" id="search" placeholder="Type first letter..." onkeyup="filterSkills()">
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Language Skill</th>
+      </tr>
+    </thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    var skills = ["C", "C++", "English", "Hindi", "Java", "JavaScript", "Python", "SQL", "Telugu"];
+    var tbody = document.getElementById("list");
+
+    function show(data) {
+      tbody.innerHTML = "";
+      for (var i = 0; i < data.length; i++) {
+        tbody.innerHTML += "<tr><td>" + (i + 1) + "</td><td>" + data[i] + "</td></tr>";
+      }
+    }
+
+    function filterSkills() {
+      var val = document.getElementById("search").value.toLowerCase();
+      var res = [];
+      for (var i = 0; i < skills.length; i++) {
+        if (skills[i].toLowerCase().indexOf(val) === 0) {
+          res.push(skills[i]);
+        }
+      }
+      show(res);
+    }
+
+    show(skills);
+  </script>
+
+</body>
+</html>
