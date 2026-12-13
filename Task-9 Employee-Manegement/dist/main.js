@@ -1,0 +1,21 @@
+"use strict";
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+const Employee_1 = __importDefault(require("./models/Employee"));
+const Department_1 = __importDefault(require("./models/Department"));
+const Manager_1 = __importDefault(require("./models/Manager"));
+const EmployeeService_1 = require("./services/EmployeeService");
+const service = new EmployeeService_1.EmployeeService();
+const dept = new Department_1.default("IT");
+const e1 = new Employee_1.default(101, "Ananya", "ananya@mail.com", 50000);
+const m1 = new Manager_1.default("M1", "Vikram", "vikram@mail.com", 90000, "IT");
+const badEmp = new Employee_1.default(102, "Rohan", "", 40000);
+service.addEmployee(e1);
+service.addEmployee(m1);
+service.addEmployee(badEmp);
+service.updateSalary(101, 60000);
+dept.add(e1);
+dept.add(m1);
+console.log("Department:", dept.getInfo());

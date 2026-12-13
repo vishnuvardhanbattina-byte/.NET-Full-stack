@@ -32,10 +32,22 @@
 
 
 
-import { College } from "./Decorator/College.js";
-import { Subject } from "./Decorator/Subject.js";
-let c1 = new College("Gudlavalleru Engineering College");
-console.log("College Name:", c1.name);
+// import { College } from "./Decorator/College.js";
+// import { Subject } from "./Decorator/Subject.js";
+// let c1 = new College("Gudlavalleru Engineering College");
+// console.log("College Name:", c1.name);
 
-let s1 = new Subject("TypeScript");
-console.log("Subject Name:", s1.name);
+// let s1 = new Subject("TypeScript");
+// console.log("Subject Name:", s1.name);
+
+
+import { Employee } from "./Decorator/AuthUser.js";
+let emp1 = new Employee();
+emp1.login("admin@gmail.com", "admin@123");
+emp1.login("user@gmail.com", "user@123");
+
+
+// let arr=[10,20,30,40]
+// let arr1=[40,50,60,70]
+// let arr2=[...arr,...arr1,"Hello",true,null,]
+// console.log(arr2)

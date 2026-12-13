@@ -9,6 +9,7 @@
     "module": "nodeNext",
     "moduleResolution": "nodeNext",
     "verbatimModuleSyntax": false,
+    "experimentalDecorators": true,
     // File Layout
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
