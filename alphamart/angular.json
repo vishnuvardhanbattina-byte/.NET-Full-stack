@@ -3,11 +3,11 @@
   "version": 1,
   "cli": {
     "packageManager": "npm",
-    "analytics": "c5ae4eae-1d03-4156-af55-0748d44261ef"
+    "analytics": "2a04c43d-10de-4785-8758-f5c92af73109"
   },
   "newProjectRoot": "projects",
   "projects": {
-    "alphamart": {
+    "ecommerce": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -57,10 +57,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "alphamart:build:production"
+              "buildTarget": "ecommerce:build:production"
             },
             "development": {
-              "buildTarget": "alphamart:build:development"
+              "buildTarget": "ecommerce:build:development"
             }
           },
           "defaultConfiguration": "development"

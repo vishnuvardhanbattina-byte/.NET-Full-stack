@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 
 @Component({
-  selector: 'app-register',
   imports: [],
-  templateUrl: './register.html',
+  selector: 'app-register',
   styleUrl: './register.css',
+  templateUrl: './register.html',
 })
 export class Register {}

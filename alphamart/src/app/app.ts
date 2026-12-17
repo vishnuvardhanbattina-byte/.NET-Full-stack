@@ -1,5 +1,5 @@
 import { Component, signal } from '@angular/core';
-import { RouterLink,RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   imports: [RouterLink, RouterOutlet],
@@ -10,4 +10,3 @@ import { RouterLink,RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('ecommerce');
 }
-

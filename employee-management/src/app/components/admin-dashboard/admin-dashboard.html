@@ -1,0 +1,11 @@
+<div class="mb-4">
+  <h2>Welcome, {{ authService.getCurrentUser()?.name }}!</h2>
+  <div class="card bg-primary text-white mt-3" style="max-width: 18rem;">
+    <div class="card-body">
+      <h6 class="card-title">Total Employees</h6>
+      <h2 class="mb-0">{{ totalEmployees }}</h2>
+    </div>
+  </div>
+</div>
+
+<app-employee-list></app-employee-list>

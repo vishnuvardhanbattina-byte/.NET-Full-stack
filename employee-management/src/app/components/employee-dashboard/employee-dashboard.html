@@ -1,0 +1,35 @@
+<h2 class="mb-4">Welcome, {{ profile.name }}!</h2>
+
+<div class="card mb-4">
+  <div class="card-header bg-dark text-white">Employee Profile</div>
+  <div class="card-body">
+    <p><strong>ID:</strong> {{ profile.id }}</p>
+    <p><strong>Name:</strong> {{ profile.name }}</p>
+    <p><strong>Email:</strong> {{ profile.email }}</p>
+    <p><strong>Department:</strong> {{ profile.department }}</p>
+    <p class="mb-0"><strong>Designation:</strong> {{ profile.designation }}</p>
+  </div>
+</div>
+
+<h4>Assigned Tasks</h4>
+<table class="table table-bordered">
+  <thead class="table-light">
+    <tr>
+      <th>Task</th>
+      <th>Deadline</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let task of tasks">
+      <td>{{ task.title }}</td>
+      <td>{{ task.deadline }}</td>
+      <td [ngSwitch]="task.status">
+        <span *ngSwitchCase="'Completed'" class="badge bg-success">Completed</span>
+        <span *ngSwitchCase="'In Progress'" class="badge bg-warning text-dark">In Progress</span>
+        <span *ngSwitchCase="'Pending'" class="badge bg-secondary">Pending</span>
+        <span *ngSwitchDefault class="badge bg-light text-dark">Unknown</span>
+      </td>
+    </tr>
+  </tbody>
+</table>

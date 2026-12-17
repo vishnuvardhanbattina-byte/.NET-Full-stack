@@ -1,0 +1,12 @@
+div {
+  padding: 40px;
+  border-radius: 20px;
+  margin: 20px;
+  border: 2px solid red;
+  background-color: rgba(192, 48, 48, 0.562);
+}
+
+h1 ,p{
+  text-align: center;
+  font-style: italic;
+}

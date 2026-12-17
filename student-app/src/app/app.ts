@@ -1,12 +1,14 @@
 import { Component } from '@angular/core';
-import { Header } from './header/header';
-import { Home } from './home/home';
-import { Footer } from './footer/footer';
+import { Students } from './pages/students/students';
+import { StudentList } from './pages/student-list/student-list';
+import { EmployeeList } from './pages/employee-list/employee-list';
 
 @Component({
-  selector: 'app-root',
-  imports: [Header, Home, Footer],
-  templateUrl: './app.html',
-  styleUrl: './app.css'
+  imports:[Students, StudentList, EmployeeList],
+  selector: "app-root",
+  templateUrl:"./app.html",
+  styleUrl:"./app.css"
 })
-export class App {}
+export class App {
+    name="Home"
+}
