@@ -1,0 +1,10 @@
+<h2 class="text-center fw-bold bg-info-subtle">forms-details works!</h2>
+
+<app-forms-child (formSubmit)="handleChildSubmit($event)"></app-forms-child>
+
+@if (submittedData) {
+  <div>
+    <p><strong>First Name:</strong> {{ submittedData.firstName }}</p>
+    <p ><strong>Email:</strong> {{ submittedData.email }}</p>
+  </div>
+}

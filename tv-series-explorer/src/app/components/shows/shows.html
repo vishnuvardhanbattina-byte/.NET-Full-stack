@@ -1,0 +1,77 @@
+<div class="container py-4">
+  <h2 class="mb-4">Explore TV Shows</h2>
+
+  <div class="row g-2 mb-4">
+    <div class="col-md-4">
+      <div class="input-group">
+        <input
+          type="text"
+          class="form-control"
+          placeholder="Search shows..."
+          [(ngModel)]="searchQuery"
+          (keyup.enter)="onSearch()"
+        />
+        <button class="btn btn-primary" (click)="onSearch()">Search</button>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="selectedLanguage" (change)="applyFilters()">
+        <option value="">All Languages</option>
+        @for (lang of languages; track lang) {
+          <option [value]="lang">{{ lang }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="selectedGenre" (change)="applyFilters()">
+        <option value="">All Genres</option>
+        @for (genre of genres; track genre) {
+          <option [value]="genre">{{ genre }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="selectedRating" (change)="applyFilters()">
+        <option value="">All Ratings</option>
+        <option value="9">9+ (Outstanding)</option>
+        <option value="8">8+ (Excellent)</option>
+        <option value="6">6+ (Good)</option>
+      </select>
+    </div>
+
+    <div class="col-6 col-md-2">
+      <select class="form-select" [(ngModel)]="selectedStatus" (change)="applyFilters()">
+        <option value="">All Statuses</option>
+        @for (status of statuses; track status) {
+          <option [value]="status">{{ status }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (loading) {
+    <div class="text-center py-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  } @else if (error) {
+    <div class="alert alert-danger">{{ error }}</div>
+  } @else if (filteredShows.length === 0) {
+    <div class="alert alert-info d-flex justify-content-between align-items-center">
+      <span>No Shows Found</span>
+      <button class="btn btn-sm btn-outline-primary" (click)="resetFilters()">Reset</button>
+    </div>
+  } @else {
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+      @for (show of filteredShows; track show.id) {
+        <div class="col">
+          <app-show-card [show]="show" />
+        </div>
+      }
+    </div>
+  }
+</div>
